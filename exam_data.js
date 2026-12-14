@@ -1,5 +1,5 @@
 /* Auto-generated from MCQ_Only_Question_Bank + User_Set_Assignment.md. Do not hand-edit question data; regenerate from source .md files instead.
-   Each assignment carries a unique 'code' (Exam Code, used for login), a 'team' label (5 groups of 7, randomly shuffled, Nov 30-Dec 4 2026, one group/day), and 'examDate' (YYYY-MM-DD, IST) — login is only accepted on that date within the configured time window. QA entry has examDate=null (any day). */
+   Each assignment carries a unique 'code' (Exam Code, used for login), a 'team' label (5 groups of 7, randomly shuffled, Dec 21-25 2026, one group/day), and 'examDate' (YYYY-MM-DD, IST) � login is only accepted on that date within the configured time window. QA entry has examDate=null (any day). */
 window.EXAM_CONFIG = {
   "apiBase": "https://script.google.com/macros/s/AKfycbw1skjEvREF4O3yCy8oJeTOjuEQgxY0TgZ7870nABk7GuMg66_-rxTjlUoTCkZa7eqb/exec",
   "examDurationMinutes": 60,
@@ -24,7 +24,7 @@ window.USER_ASSIGNMENTS = [
     "set": "Set_21",
     "code": "RRCAD-9UQW-9C39",
     "team": "Group-1",
-    "examDate": "2026-11-30"
+    "examDate": "2026-12-21"
   },
   {
     "name": "Shubham Pandey",
@@ -32,7 +32,7 @@ window.USER_ASSIGNMENTS = [
     "set": "Set_32",
     "code": "RRCAD-NSLP-URST",
     "team": "Group-1",
-    "examDate": "2026-11-30"
+    "examDate": "2026-12-21"
   },
   {
     "name": "Ramesh Jarali",
@@ -40,7 +40,7 @@ window.USER_ASSIGNMENTS = [
     "set": "Set_26",
     "code": "RRCAD-9EET-L84N",
     "team": "Group-1",
-    "examDate": "2026-11-30"
+    "examDate": "2026-12-21"
   },
   {
     "name": "Vaibhav More",
@@ -48,7 +48,7 @@ window.USER_ASSIGNMENTS = [
     "set": "Set_35",
     "code": "RRCAD-XFBB-B53M",
     "team": "Group-1",
-    "examDate": "2026-11-30"
+    "examDate": "2026-12-21"
   },
   {
     "name": "Onkar Mahadik",
@@ -56,7 +56,7 @@ window.USER_ASSIGNMENTS = [
     "set": "Set_18",
     "code": "RRCAD-894Z-3APT",
     "team": "Group-1",
-    "examDate": "2026-11-30"
+    "examDate": "2026-12-21"
   },
   {
     "name": "Ajinkya Salunkhe",
@@ -64,7 +64,7 @@ window.USER_ASSIGNMENTS = [
     "set": "Set_06",
     "code": "RRCAD-G7Q4-22G3",
     "team": "Group-1",
-    "examDate": "2026-11-30"
+    "examDate": "2026-12-21"
   },
   {
     "name": "Rupesh Waghmare",
@@ -72,7 +72,7 @@ window.USER_ASSIGNMENTS = [
     "set": "Set_29",
     "code": "RRCAD-62PY-7C8K",
     "team": "Group-1",
-    "examDate": "2026-11-30"
+    "examDate": "2026-12-21"
   },
   {
     "name": "Aniket Vanjari",
@@ -80,7 +80,7 @@ window.USER_ASSIGNMENTS = [
     "set": "Set_10",
     "code": "RRCAD-W4VH-M56B",
     "team": "Group-2",
-    "examDate": "2026-12-01"
+    "examDate": "2026-12-22"
   },
   {
     "name": "Pranali Patil",
@@ -88,7 +88,7 @@ window.USER_ASSIGNMENTS = [
     "set": "Set_20",
     "code": "RRCAD-D7RT-2LC3",
     "team": "Group-2",
-    "examDate": "2026-12-01"
+    "examDate": "2026-12-22"
   },
   {
     "name": "Suraj Shashikant Patil",
@@ -96,7 +96,7 @@ window.USER_ASSIGNMENTS = [
     "set": "Set_34",
     "code": "RRCAD-8CJR-24VQ",
     "team": "Group-2",
-    "examDate": "2026-12-01"
+    "examDate": "2026-12-22"
   },
   {
     "name": "Deepali Sonawane",
@@ -104,7 +104,7 @@ window.USER_ASSIGNMENTS = [
     "set": "Set_11",
     "code": "RRCAD-Q8HS-Y9JT",
     "team": "Group-2",
-    "examDate": "2026-12-01"
+    "examDate": "2026-12-22"
   },
   {
     "name": "Akhilesh Dhole",
@@ -112,7 +112,7 @@ window.USER_ASSIGNMENTS = [
     "set": "Set_08",
     "code": "RRCAD-KMFG-6X94",
     "team": "Group-2",
-    "examDate": "2026-12-01"
+    "examDate": "2026-12-22"
   },
   {
     "name": "Akash Salve",
@@ -120,7 +120,7 @@ window.USER_ASSIGNMENTS = [
     "set": "Set_07",
     "code": "RRCAD-HZ5A-SM6S",
     "team": "Group-2",
-    "examDate": "2026-12-01"
+    "examDate": "2026-12-22"
   },
   {
     "name": "Priyansh Shrivastava",
@@ -128,7 +128,7 @@ window.USER_ASSIGNMENTS = [
     "set": "Set_23",
     "code": "RRCAD-T3TZ-E3ZD",
     "team": "Group-2",
-    "examDate": "2026-12-01"
+    "examDate": "2026-12-22"
   },
   {
     "name": "Amol Bhagwan Patil",
@@ -136,7 +136,7 @@ window.USER_ASSIGNMENTS = [
     "set": "Set_09",
     "code": "RRCAD-ADXE-WC2C",
     "team": "Group-3",
-    "examDate": "2026-12-02"
+    "examDate": "2026-12-23"
   },
   {
     "name": "Rushikesh Rajput",
@@ -144,7 +144,7 @@ window.USER_ASSIGNMENTS = [
     "set": "Set_30",
     "code": "RRCAD-QT5J-RDNT",
     "team": "Group-3",
-    "examDate": "2026-12-02"
+    "examDate": "2026-12-23"
   },
   {
     "name": "Sujal Patil",
@@ -152,7 +152,7 @@ window.USER_ASSIGNMENTS = [
     "set": "Set_33",
     "code": "RRCAD-UTQM-VMSP",
     "team": "Group-3",
-    "examDate": "2026-12-02"
+    "examDate": "2026-12-23"
   },
   {
     "name": "Rahul M Patil",
@@ -160,7 +160,7 @@ window.USER_ASSIGNMENTS = [
     "set": "Set_25",
     "code": "RRCAD-49AS-L6PT",
     "team": "Group-3",
-    "examDate": "2026-12-02"
+    "examDate": "2026-12-23"
   },
   {
     "name": "Roshan Mhase",
@@ -168,7 +168,7 @@ window.USER_ASSIGNMENTS = [
     "set": "Set_27",
     "code": "RRCAD-8Y6V-E5QF",
     "team": "Group-3",
-    "examDate": "2026-12-02"
+    "examDate": "2026-12-23"
   },
   {
     "name": "Harshal Deshmukh",
@@ -176,7 +176,7 @@ window.USER_ASSIGNMENTS = [
     "set": "Set_14",
     "code": "RRCAD-WP8W-WZ86",
     "team": "Group-3",
-    "examDate": "2026-12-02"
+    "examDate": "2026-12-23"
   },
   {
     "name": "Aditya Tharkude",
@@ -184,7 +184,7 @@ window.USER_ASSIGNMENTS = [
     "set": "Set_04",
     "code": "RRCAD-2F3N-8EZC",
     "team": "Group-3",
-    "examDate": "2026-12-02"
+    "examDate": "2026-12-23"
   },
   {
     "name": "Aditya Patil1",
@@ -192,7 +192,7 @@ window.USER_ASSIGNMENTS = [
     "set": "Set_03",
     "code": "RRCAD-4VWC-NP6N",
     "team": "Group-4",
-    "examDate": "2026-12-03"
+    "examDate": "2026-12-24"
   },
   {
     "name": "Nilkanth Ghodvinde",
@@ -200,7 +200,7 @@ window.USER_ASSIGNMENTS = [
     "set": "Set_17",
     "code": "RRCAD-UQ7E-GD8W",
     "team": "Group-4",
-    "examDate": "2026-12-03"
+    "examDate": "2026-12-24"
   },
   {
     "name": "Mohit Lohar",
@@ -208,7 +208,7 @@ window.USER_ASSIGNMENTS = [
     "set": "Set_16",
     "code": "RRCAD-BYM5-9EUC",
     "team": "Group-4",
-    "examDate": "2026-12-03"
+    "examDate": "2026-12-24"
   },
   {
     "name": "Rupesh Bhadvankar",
@@ -216,7 +216,7 @@ window.USER_ASSIGNMENTS = [
     "set": "Set_28",
     "code": "RRCAD-ABEZ-74V8",
     "team": "Group-4",
-    "examDate": "2026-12-03"
+    "examDate": "2026-12-24"
   },
   {
     "name": "Premkumar Kengar",
@@ -224,7 +224,7 @@ window.USER_ASSIGNMENTS = [
     "set": "Set_22",
     "code": "RRCAD-YW5V-2LQ9",
     "team": "Group-4",
-    "examDate": "2026-12-03"
+    "examDate": "2026-12-24"
   },
   {
     "name": "Ruturaj Yadav",
@@ -232,7 +232,7 @@ window.USER_ASSIGNMENTS = [
     "set": "Set_31",
     "code": "RRCAD-L6HM-UMJA",
     "team": "Group-4",
-    "examDate": "2026-12-03"
+    "examDate": "2026-12-24"
   },
   {
     "name": "Aadesh Pol",
@@ -240,7 +240,7 @@ window.USER_ASSIGNMENTS = [
     "set": "Set_01",
     "code": "RRCAD-98ER-TQ9V",
     "team": "Group-4",
-    "examDate": "2026-12-03"
+    "examDate": "2026-12-24"
   },
   {
     "name": "Jagdish Bhogulkar",
@@ -248,7 +248,7 @@ window.USER_ASSIGNMENTS = [
     "set": "Set_15",
     "code": "RRCAD-2G2J-KLSK",
     "team": "Group-5",
-    "examDate": "2026-12-04"
+    "examDate": "2026-12-25"
   },
   {
     "name": "Rahil Pirjade",
@@ -256,7 +256,7 @@ window.USER_ASSIGNMENTS = [
     "set": "Set_24",
     "code": "RRCAD-SH9Q-8WX6",
     "team": "Group-5",
-    "examDate": "2026-12-04"
+    "examDate": "2026-12-25"
   },
   {
     "name": "Aftab Shikalgar",
@@ -264,7 +264,7 @@ window.USER_ASSIGNMENTS = [
     "set": "Set_05",
     "code": "RRCAD-S5AZ-5CSQ",
     "team": "Group-5",
-    "examDate": "2026-12-04"
+    "examDate": "2026-12-25"
   },
   {
     "name": "Aditya Patil",
@@ -272,7 +272,7 @@ window.USER_ASSIGNMENTS = [
     "set": "Set_02",
     "code": "RRCAD-7SP5-N4UG",
     "team": "Group-5",
-    "examDate": "2026-12-04"
+    "examDate": "2026-12-25"
   },
   {
     "name": "Digvijay Panbude",
@@ -280,7 +280,7 @@ window.USER_ASSIGNMENTS = [
     "set": "Set_12",
     "code": "RRCAD-SRZ4-AD73",
     "team": "Group-5",
-    "examDate": "2026-12-04"
+    "examDate": "2026-12-25"
   },
   {
     "name": "Divesh Tulshidas Patil",
@@ -288,7 +288,7 @@ window.USER_ASSIGNMENTS = [
     "set": "Set_13",
     "code": "RRCAD-YGMY-YRUE",
     "team": "Group-5",
-    "examDate": "2026-12-04"
+    "examDate": "2026-12-25"
   },
   {
     "name": "Prajwal Omble",
@@ -296,6 +296,6 @@ window.USER_ASSIGNMENTS = [
     "set": "Set_19",
     "code": "RRCAD-N2ZY-B22Z",
     "team": "Group-5",
-    "examDate": "2026-12-04"
+    "examDate": "2026-12-25"
   }
 ];
