@@ -24,8 +24,25 @@ function getSheet_(){
   if (!sheet){
     sheet = ss.insertSheet(SHEET_NAME);
     sheet.appendRow(HEADERS);
+  } else {
+    migrateHeaders_(sheet);
   }
   return sheet;
+}
+
+// Keeps row 1 in sync with HEADERS so an older sheet (e.g. one predating
+// the sessionId/status columns) gets them labeled on the next request,
+// without touching any existing data rows or column positions.
+function migrateHeaders_(sheet){
+  var lastCol = Math.max(sheet.getLastColumn(), HEADERS.length);
+  var current = sheet.getRange(1, 1, 1, lastCol).getValues()[0];
+  var needsUpdate = false;
+  for (var i = 0; i < HEADERS.length; i++){
+    if (current[i] !== HEADERS[i]){ needsUpdate = true; break; }
+  }
+  if (needsUpdate){
+    sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
+  }
 }
 
 function respond_(obj){
