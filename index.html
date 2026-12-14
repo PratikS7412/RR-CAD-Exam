@@ -453,7 +453,8 @@
       localStorage.setItem(storageKey(state.email), JSON.stringify({
         name: state.name, examCode: state.examCode, email: state.email,
         set: state.set, team: state.team, answers: state.answers, startedAt: state.startedAt,
-        deadline: state.deadline, done: !!state.done, result: state.result || null
+        deadline: state.deadline, done: !!state.done, result: state.result || null,
+        sessionId: state.sessionId
       }));
     }catch(e){}
   }
@@ -462,6 +463,44 @@
       var raw = localStorage.getItem(storageKey(email));
       return raw ? JSON.parse(raw) : null;
     }catch(e){ return null; }
+  }
+
+  // ---------------- device lock (one device/browser per attempt) ----------------
+  // sessionId is generated once per email on this device and persisted in
+  // localStorage, separate from the per-attempt progress blob above, so it
+  // survives even if progress is cleared, and is what the server pins an
+  // in-progress attempt to.
+  function sessionIdKey(email){ return 'rrlisp_session_' + normEmail(email); }
+  function getOrCreateSessionId(email){
+    var key = sessionIdKey(email);
+    try{
+      var existing = localStorage.getItem(key);
+      if (existing) return existing;
+      var id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() :
+        ('dev-' + Date.now() + '-' + Math.random().toString(36).slice(2));
+      localStorage.setItem(key, id);
+      return id;
+    }catch(e){
+      return 'dev-' + Date.now() + '-' + Math.random().toString(36).slice(2);
+    }
+  }
+
+  // POST action:'start' — registers this device as the one allowed to run
+  // the attempt, or confirms it already is. cb(ok, errReason).
+  function registerStartLock(email, sessionId, info, cb){
+    if (!CONFIG.apiBase){ cb(true); return; } // no server configured: can't enforce, don't block
+    fetch(CONFIG.apiBase, {
+      method:'POST',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify(Object.assign({ action:'start', email: email, sessionId: sessionId }, info))
+    }).then(function(r){
+      if (!r.ok) throw new Error('bad_status_'+r.status);
+      return r.json();
+    }).then(function(d){
+      if (d && d.ok) cb(true);
+      else if (d && d.error) cb(false, d.error);
+      else cb(false, 'server_error');
+    }).catch(function(){ cb(true, 'network_error'); }); // fail open on network issues; submit-time lock still protects
   }
 
   // ---------------- server comms (Google Apps Script Web App) ----------------
@@ -491,6 +530,7 @@
     }).then(function(d){
       if (d && d.ok) cb(true);
       else if (d && d.error === 'already_submitted') cb(false, 'already_submitted');
+      else if (d && d.error === 'started_elsewhere') cb(false, 'started_elsewhere');
       else cb(false, 'server_error');
     }).catch(function(err){ cb(false, 'network_error'); });
   }
@@ -593,15 +633,36 @@
         return;
       }
 
-      startExam({
-        name: name,
-        examCode: examCode,
-        email: email,
-        set: assignment.set,
-        team: assignment.team,
-        resume: (local && !local.done) ? local : null
+      var sessionId = (local && local.sessionId) ? local.sessionId : getOrCreateSessionId(email);
+      btn.textContent = 'Verifying device…';
+
+      registerStartLock(email, sessionId, {
+        name: name, examCode: examCode, set: assignment.set, team: assignment.team,
+        startedAt: (local && local.startedAt) || Date.now()
+      }, function(ok, errReason){
+        btn.disabled = false; btn.textContent = 'Begin Exam';
+        if (!ok){
+          if (errReason === 'started_elsewhere'){
+            setLoginError('This exam is already in progress on another device or browser for this email. Only one device is allowed per attempt. Contact the CAD Automation team if you believe this is an error.');
+          } else if (errReason === 'already_submitted'){
+            checkExistingOnServer(email, function(existing){
+              if (existing) renderAlreadySubmitted(existing);
+            });
+          } else {
+            setLoginError('Could not verify your device with the exam server. Please try again.');
+          }
+          return;
+        }
+        startExam({
+          name: name,
+          examCode: examCode,
+          email: email,
+          set: assignment.set,
+          team: assignment.team,
+          sessionId: sessionId,
+          resume: (local && !local.done) ? local : null
+        });
       });
-      btn.disabled = false; btn.textContent = 'Begin Exam';
     });
   });
 
@@ -637,7 +698,8 @@
         questions: buildExamQuestions(opts.resume.set, normEmail(opts.resume.email)),
         answers: opts.resume.answers || [],
         startedAt: opts.resume.startedAt,
-        deadline: opts.resume.deadline
+        deadline: opts.resume.deadline,
+        sessionId: opts.sessionId || opts.resume.sessionId
       };
     } else {
       var now = Date.now();
@@ -647,7 +709,8 @@
         questions: buildExamQuestions(opts.set, normEmail(opts.email)),
         answers: new Array((SETS[opts.set]||[]).length).fill(null),
         startedAt: now,
-        deadline: now + DURATION_MIN*60*1000
+        deadline: now + DURATION_MIN*60*1000,
+        sessionId: opts.sessionId
       };
     }
     currentIndex = 0;
@@ -765,6 +828,7 @@
     var durationLabel = dm + 'm ' + ds + 's';
 
     var result = {
+      action: 'submit', sessionId: state.sessionId,
       name: state.name, examCode: state.examCode, email: normEmail(state.email),
       set: state.set, team: state.team, total: total, correct: correct, wrong: wrong, unanswered: unanswered,
       percent: percent, pass: percent >= PASS_PCT,
@@ -783,6 +847,8 @@
         bannerEl.innerHTML = '<div class="banner ok">Result successfully recorded on the exam server.</div>';
       } else if (errReason === 'already_submitted'){
         bannerEl.innerHTML = '<div class="banner warn">A result for this email was already on the server (saved locally too, not duplicated).</div>';
+      } else if (errReason === 'started_elsewhere'){
+        bannerEl.innerHTML = '<div class="banner warn">This attempt was started on another device, so this submission was rejected by the server. Local copy saved — contact the CAD Automation team.</div>';
       } else {
         queuePendingSubmission(result);
         downloadResultFile(result);
