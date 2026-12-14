@@ -1,7 +1,7 @@
 /* Auto-generated from MCQ_Only_Question_Bank + User_Set_Assignment.md. Do not hand-edit question data; regenerate from source .md files instead.
    Each assignment carries a unique 'code' (Exam Code, used for login), a 'team' label (5 groups of 7, randomly shuffled, Dec 21-25 2026, one group/day), and 'examDate' (YYYY-MM-DD, IST) � login is only accepted on that date within the configured time window. QA entry has examDate=null (any day). */
 window.EXAM_CONFIG = {
-  "apiBase": "https://script.google.com/macros/s/AKfycbw1skjEvREF4O3yCy8oJeTOjuEQgxY0TgZ7870nABk7GuMg66_-rxTjlUoTCkZa7eqb/exec",
+  "apiBase": "https://script.google.com/macros/s/AKfycbxsj4p6zpeC3s73VH9dm5D5urowKoRRqbmmOKnfvIIZcMwq1KkiMYi9b8jodhxCuFDv/exec",
   "examDurationMinutes": 60,
   "passPercent": 70,
   "loginWindowStartHourIST": 11,
