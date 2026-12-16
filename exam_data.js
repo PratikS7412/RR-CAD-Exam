@@ -2,7 +2,7 @@
    Each assignment carries a unique 'code' (Exam Code, used for login), a 'team' label (5 groups of 7, randomly shuffled, Dec 21-25 2026, one group/day), and 'examDate' (YYYY-MM-DD, IST) -- login is only accepted on that date within the configured time window. QA entry has examDate=null (any day) and, in the app, may also pick any Set_NN and bypass the login time window. */
 window.EXAM_CONFIG = {
   "apiBase": "https://script.google.com/macros/s/AKfycbxsj4p6zpeC3s73VH9dm5D5urowKoRRqbmmOKnfvIIZcMwq1KkiMYi9b8jodhxCuFDv/exec",
-  "examDurationMinutes": 74,
+  "examDurationMinutes": 75,
   "passPercent": 70,
   "loginWindowStartHourIST": 11,
   "loginWindowStartMinuteIST": 0,
