@@ -5,22 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RR CAD Automation Exam</title>
 <style>
-  /* Layout concept: single-card app shell, one focal panel at a time (login -> exam -> result) */
+  /* Layout concept: no floating card — plain calm content on a light page,
+     one flat panel at a time (login -> exam -> result), single accent. */
   :root{
-    --bg:#f1efe7;
+    --bg:#f7f8fa;
     --surface:#ffffff;
-    --surface-2:#f7f5ee;
-    --border:#e2ddcc;
-    --text:#1c2230;
-    --text-dim:#6b6a5f;
-    --text-muted:#908e80;
-    --accent:#1c3a63;
-    --accent-ink:#13223a;
-    --seal:#9c7a2e;
-    --good:#1e6b45;
-    --bad:#a4261f;
-    --warn:#8a5a10;
-    --shadow: 0 1px 2px rgba(28,34,48,.06), 0 10px 28px -14px rgba(28,34,48,.18);
+    --surface-2:#f1f3f6;
+    --border:#e2e5eb;
+    --text:#13161c;
+    --text-dim:#64697a;
+    --text-muted:#9499a8;
+    --accent:#1456c7;
+    --accent-ink:#0f3f96;
+    --good:#157a42;
+    --bad:#b2271c;
+    --warn:#92650a;
     color-scheme: light;
   }
   /* Light theme only — intentionally not following system dark mode */
@@ -30,68 +29,61 @@
     margin:0;
     background:var(--bg);
     color:var(--text);
-    font:15px/1.55 "Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;
+    font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
     display:flex;
     flex-direction:column;
     min-height:100vh;
   }
   .topbar{
-    padding:14px max(20px,env(safe-area-inset-left,0px)) 14px max(20px,env(safe-area-inset-right,0px));
+    padding:16px max(24px,env(safe-area-inset-left,0px)) 16px max(24px,env(safe-area-inset-right,0px));
     display:flex; align-items:center; justify-content:space-between;
     border-bottom:1px solid var(--border);
     background:var(--surface);
   }
-  .brand{display:flex; align-items:center; gap:12px; font-weight:600; letter-spacing:.1px;}
-  .brand .mark{
-    height:36px; width:auto; max-width:150px; object-fit:contain;
-    background:#fff; border-radius:4px; padding:3px 6px;
-  }
+  .brand{display:flex; align-items:center; gap:12px; font-weight:600;}
+  .brand .mark{height:28px; width:auto; max-width:140px; object-fit:contain;}
   .brand small{display:block;font-weight:400;color:var(--text-dim);font-size:11.5px;}
   main{
     flex:1;
     display:flex;
-    align-items:flex-start;
+    align-items:safe center;
     justify-content:center;
-    padding:32px max(16px,env(safe-area-inset-left,0px)) 48px max(16px,env(safe-area-inset-right,0px));
+    padding:40px max(16px,env(safe-area-inset-left,0px)) 40px max(16px,env(safe-area-inset-right,0px));
   }
   .card{
     width:100%;
-    max-width:640px;
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-top:3px solid var(--accent);
-    border-radius:10px;
-    box-shadow:var(--shadow);
-    padding:32px;
+    max-width:420px;
+    background:transparent;
+    padding:0;
   }
-  .card.wide{max-width:760px;}
-  h1{font:600 21px/1.3 Georgia,"Times New Roman",serif; margin:0 0 6px; color:var(--accent-ink); letter-spacing:.1px;}
+  .card.wide{max-width:640px;}
+  h1{font-size:23px; font-weight:600; margin:0 0 8px; color:var(--text);}
   h2{font-size:16px;margin:0 0 14px;color:var(--text);font-weight:600;}
-  p.lead{color:var(--text-dim); margin:0 0 24px; font-size:13.5px;}
-  label{display:block; font-size:12.5px; font-weight:600; color:var(--text-dim); margin:16px 0 6px;}
+  p.lead{color:var(--text-dim); margin:0 0 28px; font-size:13.5px;}
+  label{display:block; font-size:13px; font-weight:500; color:var(--text-dim); margin:18px 0 6px;}
   label:first-of-type{margin-top:0;}
-  input[type=text], input[type=email]{
-    width:100%; padding:11px 12px; border-radius:7px;
-    border:1px solid var(--border); background:var(--surface-2); color:var(--text);
-    font-size:14.5px; outline:none;
+  input[type=text], input[type=email], select{
+    width:100%; padding:11px 13px; border-radius:8px;
+    border:1px solid var(--border); background:var(--surface); color:var(--text);
+    font-size:14.5px; outline:none; font-family:inherit;
   }
-  input:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(28,58,99,.14);}
+  input:focus, select:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(20,86,199,.14);}
   .btn{
     display:inline-flex; align-items:center; justify-content:center; gap:8px;
-    padding:11px 20px; border-radius:7px; border:1px solid transparent;
+    padding:11px 20px; border-radius:8px; border:1px solid transparent;
     background:var(--accent); color:#fff; font-weight:600; font-size:14px;
     cursor:pointer; transition:background-color .15s ease;
   }
   .btn:hover{background:var(--accent-ink);}
   .btn:disabled{opacity:.5; cursor:not-allowed;}
-  .btn.secondary{background:transparent; color:var(--text); border-color:var(--border);}
-  .btn.secondary:hover{background:var(--surface-2); color:var(--text);}
+  .btn.secondary{background:transparent; color:var(--accent); border-color:transparent; padding-left:4px; padding-right:4px;}
+  .btn.secondary:hover{background:transparent; color:var(--accent-ink); text-decoration:underline;}
   .btn.block{width:100%;}
   .row{display:flex; gap:10px;}
   .row > *{flex:1;}
   .error-box{
-    margin-top:16px; padding:11px 13px; border-radius:7px;
-    background:rgba(164,38,31,.08); border:1px solid rgba(164,38,31,.3); color:var(--bad);
+    margin-top:16px; padding:11px 13px; border-radius:8px;
+    background:rgba(178,39,28,.07); border:1px solid rgba(178,39,28,.25); color:var(--bad);
     font-size:13px; font-weight:600; display:none;
   }
   .error-box.show{display:block;}
@@ -99,37 +91,38 @@
   /* Exam header */
   .exam-head{
     display:flex; align-items:center; justify-content:space-between; gap:12px;
-    margin-bottom:18px; flex-wrap:wrap;
+    margin-bottom:20px; flex-wrap:wrap;
+    padding-bottom:16px; border-bottom:1px solid var(--border);
   }
   .meta{font-size:12.5px; color:var(--text-dim);}
   .meta strong{color:var(--text); font-weight:600;}
   .timer{
     font:700 15px/1 ui-monospace,SFMono-Regular,Consolas,monospace;
     font-variant-numeric:tabular-nums;
-    padding:7px 14px; border-radius:7px;
-    background:var(--surface-2); border:1px solid var(--border); color:var(--accent-ink);
+    padding:7px 14px; border-radius:8px;
+    background:var(--surface-2); color:var(--text);
   }
-  .timer.low{color:var(--bad); border-color:var(--bad); background:rgba(164,38,31,.06);}
-  .progressbar{height:5px; border-radius:3px; background:var(--surface-2); overflow:hidden; margin:4px 0 22px;}
+  .timer.low{color:var(--bad); background:rgba(178,39,28,.08);}
+  .progressbar{height:4px; border-radius:2px; background:var(--surface-2); overflow:hidden; margin:4px 0 24px;}
   .progressbar > div{height:100%; background:var(--accent); transition:width .25s ease;}
   .qnum{font-size:12px; font-weight:600; color:var(--text-dim);}
-  .qtext{font-size:16.5px; font-weight:600; margin:8px 0 18px; line-height:1.45; color:var(--text);}
+  .qtext{font-size:17px; font-weight:600; margin:8px 0 20px; line-height:1.45; color:var(--text);}
   .opt{
     display:flex; gap:12px; align-items:flex-start;
-    padding:12px 14px; border-radius:8px; border:1px solid var(--border);
-    background:var(--surface-2); margin-bottom:10px; cursor:pointer;
+    padding:13px 14px; border-radius:8px; border:1px solid var(--border);
+    background:var(--surface); margin-bottom:8px; cursor:pointer;
     transition:border-color .12s ease, background-color .12s ease;
   }
   .opt:hover{border-color:var(--accent);}
-  .opt.selected{border-color:var(--accent); background:rgba(28,58,99,.07);}
+  .opt.selected{border-color:var(--accent); background:rgba(20,86,199,.06);}
   .opt input{margin-top:2px; accent-color:var(--accent); flex-shrink:0;}
-  .opt .lbl{font-weight:600; color:var(--text-dim); width:18px; flex-shrink:0;}
+  .opt .lbl{font-weight:600; color:var(--text-muted); width:18px; flex-shrink:0;}
   .nav-row{display:flex; justify-content:space-between; align-items:center; margin-top:22px; gap:10px;}
   .dots{display:flex; flex-wrap:wrap; gap:6px; margin:18px 0 0; max-height:88px; overflow-y:auto; padding:2px;}
   .dot{
-    width:30px; height:30px; border-radius:6px; display:flex; align-items:center; justify-content:center;
+    width:28px; height:28px; border-radius:6px; display:flex; align-items:center; justify-content:center;
     font:600 11.5px/1 ui-monospace,SFMono-Regular,Consolas,monospace;
-    border:1px solid var(--border); background:var(--surface-2); color:var(--text-dim);
+    border:1px solid var(--border); background:var(--surface); color:var(--text-dim);
     cursor:pointer;
   }
   .dot.answered{background:var(--accent); border-color:var(--accent); color:#fff;}
@@ -137,42 +130,43 @@
   /* Result */
   .score-ring{
     --pct:0;
-    width:140px; height:140px; border-radius:50%; margin:6px auto 20px;
+    width:132px; height:132px; border-radius:50%; margin:6px auto 22px;
     display:flex; align-items:center; justify-content:center; flex-direction:column;
     position:relative;
     background:conic-gradient(var(--ring-color,var(--accent)) calc(var(--pct)*1%), var(--surface-2) 0);
   }
   .score-ring::before{
-    content:''; position:absolute; inset:9px; border-radius:50%; background:var(--surface);
+    content:''; position:absolute; inset:10px; border-radius:50%; background:var(--surface);
   }
   .score-ring .pct, .score-ring .label{position:relative;}
-  .score-ring .pct{font:800 30px/1 ui-monospace,SFMono-Regular,Consolas,monospace;}
-  .score-ring .label{font-size:11.5px; color:var(--text-dim); font-weight:600; margin-top:2px;}
+  .score-ring .pct{font:700 28px/1 ui-monospace,SFMono-Regular,Consolas,monospace; color:var(--text);}
+  .score-ring .label{font-size:11.5px; color:var(--text-dim); font-weight:500; margin-top:3px;}
   .pass{color:var(--good);}
   .fail{color:var(--bad);}
-  .result-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:18px 0;}
-  .stat{background:var(--surface-2); border:1px solid var(--border); border-radius:8px; padding:12px;}
-  .stat .n{font:800 19px/1 ui-monospace,SFMono-Regular,Consolas,monospace;}
-  .stat .t{font-size:11.5px; color:var(--text-dim); font-weight:600; margin-top:3px;}
-  .banner{padding:10px 13px; border-radius:7px; font-size:13px; font-weight:600; margin-top:14px;}
-  .banner.warn{background:rgba(138,90,16,.1); color:var(--warn); border:1px solid rgba(138,90,16,.3);}
-  .banner.ok{background:rgba(30,107,69,.08); color:var(--good); border:1px solid rgba(30,107,69,.3);}
+  .result-grid{display:grid; grid-template-columns:1fr 1fr; gap:1px; margin:20px 0; background:var(--border); border:1px solid var(--border); border-radius:8px; overflow:hidden;}
+  .stat{background:var(--surface); padding:14px;}
+  .stat .n{font:700 19px/1 ui-monospace,SFMono-Regular,Consolas,monospace; color:var(--text);}
+  .stat .t{font-size:11.5px; color:var(--text-dim); font-weight:500; margin-top:4px;}
+  .banner{padding:10px 13px; border-radius:8px; font-size:13px; font-weight:600; margin-top:14px;}
+  .banner.warn{background:rgba(146,101,10,.08); color:var(--warn); border:1px solid rgba(146,101,10,.25);}
+  .banner.ok{background:rgba(21,122,66,.07); color:var(--good); border:1px solid rgba(21,122,66,.25);}
   footer{text-align:center; font-size:11.5px; color:var(--text-dim); padding:14px; }
   [hidden]{display:none !important;}
-  .review-item{border:1px solid var(--border); border-radius:8px; padding:14px; margin-top:10px; background:var(--surface-2);}
-  .review-item.correct{border-left:3px solid var(--good);}
-  .review-item.wrong{border-left:3px solid var(--bad);}
-  .review-item.skipped{border-left:3px solid var(--text-muted);}
-  .review-item .rq{font-weight:600; margin-bottom:8px; color:var(--text);}
+  .review-item{border:1px solid var(--border); border-radius:8px; padding:14px; margin-top:10px; background:var(--surface);}
+  .review-item .rq{font-weight:600; margin-bottom:8px; color:var(--text); display:flex; align-items:center; gap:8px;}
+  .review-item .rq::before{content:''; width:7px; height:7px; border-radius:50%; flex-shrink:0;}
+  .review-item.correct .rq::before{background:var(--good);}
+  .review-item.wrong .rq::before{background:var(--bad);}
+  .review-item.skipped .rq::before{background:var(--text-muted);}
   .review-item .ra{font-size:13.5px; margin:3px 0;}
   .review-item .ra.your-wrong{color:var(--bad);}
   .review-item .ra.correct-ans{color:var(--good); font-weight:600;}
   .review-item .tag{display:inline-block; font-size:11px; font-weight:600; padding:2px 8px; border-radius:5px; margin-left:8px;}
-  .review-item.correct .tag{background:rgba(30,107,69,.1); color:var(--good);}
-  .review-item.wrong .tag{background:rgba(164,38,31,.1); color:var(--bad);}
-  .review-item.skipped .tag{background:var(--surface); color:var(--text-dim); border:1px solid var(--border);}
+  .review-item.correct .tag{background:rgba(21,122,66,.1); color:var(--good);}
+  .review-item.wrong .tag{background:rgba(178,39,28,.1); color:var(--bad);}
+  .review-item.skipped .tag{background:var(--surface-2); color:var(--text-dim);}
   @media (max-width:480px){
-    .card{padding:20px 16px;}
+    main{padding:32px 20px;}
     .result-grid{grid-template-columns:1fr 1fr;}
   }
 </style>
@@ -194,55 +188,56 @@
 
   <!-- BLOCKED (wrong device / server unreachable) -->
   <section class="card" id="screen-blocked" hidden>
-    <h1 id="blockedTitle">Exam Unavailable</h1>
+    <h1 id="blockedTitle">Exam unavailable</h1>
     <p class="lead" id="blockedMsg"></p>
     <p class="hint">Contact the CAD Automation team if you believe this is an error.</p>
   </section>
 
   <!-- LOGIN -->
   <section class="card" id="screen-login" hidden>
-    <h1>Start Your Exam</h1>
+    <h1>Start your exam</h1>
     <p class="lead">Enter your details exactly as registered. Your question set is assigned automatically — you cannot choose it. Each person gets one attempt.</p>
 
-    <label for="inName">Full Name</label>
-    <input type="text" id="inName" list="rosterNames" placeholder="e.g. Aditya Patil" autocomplete="name">
-    <datalist id="rosterNames"></datalist>
+    <label for="inName">Full name</label>
+    <select id="inName"><option value="" disabled selected>Select your name</option></select>
 
-    <label for="inExamCode">Exam Code</label>
+    <label for="inExamCode">Exam code</label>
     <input type="text" id="inExamCode" placeholder="Auto-filled from your name" autocomplete="off" readonly>
 
-    <label for="inEmail">Email Address</label>
+    <label for="inEmail">Email address</label>
     <input type="email" id="inEmail" placeholder="Auto-filled from your name" autocomplete="email" readonly>
 
     <div id="qaSetPickerWrap" hidden>
-      <label for="qaSetPicker">QA: Choose Question Set</label>
+      <label for="qaAccessCode">QA: access code</label>
+      <input type="password" id="qaAccessCode" placeholder="Enter QA access code" autocomplete="off">
+      <label for="qaSetPicker">QA: choose question set</label>
       <select id="qaSetPicker"></select>
     </div>
 
     <div class="error-box" id="loginError"></div>
 
     <div class="row" style="margin-top:22px;">
-      <button class="btn block" id="btnStart">Begin Exam</button>
+      <button class="btn block" id="btnStart">Begin exam</button>
     </div>
     <p class="hint" id="loginWindowHint">Once you begin, a 60-minute timer starts and cannot be paused. Do not close this tab until you submit.</p>
 
     <div style="text-align:center; margin-top:18px; padding-top:16px; border-top:1px solid var(--border);">
-      <button class="btn secondary" id="btnGoSchedule" type="button">Check My Group, Date &amp; Exam Code</button>
+      <button class="btn secondary" id="btnGoSchedule" type="button">Check my group, date &amp; exam code</button>
     </div>
   </section>
 
   <!-- SCHEDULE LOOKUP -->
   <section class="card" id="screen-schedule" hidden>
-    <h1>Check Your Schedule</h1>
+    <h1>Check your schedule</h1>
     <p class="lead">Enter your registered full name to see your assigned group, exam date, login window, and exam code.</p>
 
-    <label for="inScheduleName">Full Name</label>
-    <input type="text" id="inScheduleName" list="rosterNames" placeholder="e.g. Aditya Patil" autocomplete="name">
+    <label for="inScheduleName">Full name</label>
+    <select id="inScheduleName"><option value="" disabled selected>Select your name</option></select>
 
     <div class="error-box" id="scheduleError"></div>
 
     <div class="row" style="margin-top:22px;">
-      <button class="btn block" id="btnLookupSchedule">Look Up</button>
+      <button class="btn block" id="btnLookupSchedule">Look up</button>
     </div>
 
     <div id="scheduleResult" hidden style="margin-top:20px;">
@@ -252,22 +247,22 @@
       <label>Group</label>
       <input type="text" id="schGroup" readonly>
 
-      <label>Exam Date</label>
+      <label>Exam date</label>
       <input type="text" id="schDate" readonly>
 
-      <label>Login Window (IST)</label>
+      <label>Login window (IST)</label>
       <input type="text" id="schWindow" readonly>
 
-      <label>Your Exam Code</label>
+      <label>Exam code</label>
       <div style="display:flex; gap:8px;">
         <input type="text" id="schCode" readonly style="font-family:ui-monospace,Consolas,monospace; font-weight:600; letter-spacing:.3px;">
-        <button class="btn" id="btnCopyCode" type="button" style="flex:0 0 auto; padding:11px 16px;">Append</button>
+        <button class="btn" id="btnCopyCode" type="button" style="flex:0 0 auto; padding:11px 16px;">Use this</button>
       </div>
       <p class="hint">Keep this code private. You will need it, along with your name and email, to log in on your scheduled date.</p>
     </div>
 
     <div style="text-align:center; margin-top:18px; padding-top:16px; border-top:1px solid var(--border);">
-      <button class="btn secondary" id="btnBackToLogin" type="button">← Back to Login</button>
+      <button class="btn secondary" id="btnBackToLogin" type="button">← Back to login</button>
     </div>
   </section>
 
@@ -292,13 +287,13 @@
     </div>
     <div class="dots" id="dots"></div>
     <div style="margin-top:20px; text-align:right;">
-      <button class="btn" id="btnSubmit" style="background:var(--good);">Submit Exam</button>
+      <button class="btn" id="btnSubmit" style="background:var(--good);">Submit exam</button>
     </div>
   </section>
 
   <!-- RESULT -->
   <section class="card" id="screen-result" hidden>
-    <h1 style="text-align:center;">Exam Submitted</h1>
+    <h1 style="text-align:center;">Exam submitted</h1>
     <div class="score-ring" id="scoreRing">
       <div class="pct" id="scorePct">--%</div>
       <div class="label">Score</div>
@@ -308,11 +303,11 @@
       <div class="stat"><div class="n" id="statCorrect">0</div><div class="t">Correct</div></div>
       <div class="stat"><div class="n" id="statWrong">0</div><div class="t">Incorrect</div></div>
       <div class="stat"><div class="n" id="statUnanswered">0</div><div class="t">Unanswered</div></div>
-      <div class="stat"><div class="n" id="statTime">--</div><div class="t">Time Used</div></div>
+      <div class="stat"><div class="n" id="statTime">--</div><div class="t">Time used</div></div>
     </div>
     <div id="submitBanner"></div>
     <p class="hint" style="text-align:center;">Your result has been recorded for <strong id="resultEmail"></strong>. You may now close this tab.</p>
-    <h2 style="margin-top:28px;">Answer Review</h2>
+    <h2 style="margin-top:28px;">Answer review</h2>
     <p class="hint">Review your answers below so you can prepare for your next scheduled exam.</p>
     <div id="answerReview"></div>
   </section>
@@ -626,11 +621,14 @@
     var isQA = assignment.team === 'QA';
     var qaPickerWrap = document.getElementById('qaSetPickerWrap');
     var qaPicker = document.getElementById('qaSetPicker');
+    var qaAccessCode = document.getElementById('qaAccessCode');
+    var QA_ACCESS_CODE = '1303290620051999';
 
     if (isQA){
       // QA: can run the exam with any question set, any time of day, any
       // number of times — never gated by exam date, login window, device
-      // lock, or the one-attempt-per-email server check.
+      // lock, or the one-attempt-per-email server check. Gated instead by
+      // a fixed access code so a plain roster match can't reach it.
       if (qaPickerWrap.hidden){
         if (!qaPicker.options.length){
           Object.keys(SETS).sort().forEach(function(setKey){
@@ -640,7 +638,11 @@
           });
         }
         qaPickerWrap.hidden = false;
-        setLoginError('QA account — choose a question set above, then click Begin Exam again.');
+        setLoginError('QA account — enter the access code and choose a question set above, then click Begin Exam again.');
+        return;
+      }
+      if (qaAccessCode.value.trim() !== QA_ACCESS_CODE){
+        setLoginError('Incorrect QA access code.');
         return;
       }
       assignment = Object.assign({}, assignment, { set: qaPicker.value });
@@ -682,12 +684,12 @@
       var local = loadProgress(email);
 
       if (existing && existing.submitted){
-        btn.disabled = false; btn.textContent = 'Begin Exam';
+        btn.disabled = false; btn.textContent = 'Begin exam';
         renderAlreadySubmitted(existing);
         return;
       }
       if (local && local.done){
-        btn.disabled = false; btn.textContent = 'Begin Exam';
+        btn.disabled = false; btn.textContent = 'Begin exam';
         renderAlreadySubmitted(local.result || local);
         return;
       }
@@ -699,7 +701,7 @@
         name: name, examCode: examCode, set: assignment.set, team: assignment.team,
         startedAt: (local && local.startedAt) || Date.now()
       }, function(ok, errReason){
-        btn.disabled = false; btn.textContent = 'Begin Exam';
+        btn.disabled = false; btn.textContent = 'Begin exam';
         if (!ok){
           if (errReason === 'started_elsewhere'){
             setLoginError('This exam is already in progress on another device or browser for this email. Only one device is allowed per attempt. Contact the CAD Automation team if you believe this is an error.');
@@ -829,7 +831,7 @@
     });
 
     document.getElementById('btnPrev').disabled = (currentIndex === 0);
-    document.getElementById('btnNext').textContent = (currentIndex === state.questions.length-1) ? 'Last Question' : 'Next →';
+    document.getElementById('btnNext').textContent = (currentIndex === state.questions.length-1) ? 'Last question' : 'Next →';
 
     var answeredCt = state.answers.filter(function(a){ return a !== null; }).length;
     document.getElementById('answeredCount').textContent = answeredCt + ' / ' + state.questions.length + ' answered';
@@ -992,16 +994,22 @@
     return null;
   }
 
-  (function populateRosterDatalist(){
-    var dl = document.getElementById('rosterNames');
-    ASSIGNMENTS.forEach(function(a){
-      var opt = document.createElement('option');
-      opt.value = a.name;
-      dl.appendChild(opt);
+  (function populateRosterSelects(){
+    var sortedNames = ASSIGNMENTS.map(function(a){ return a.name; }).sort(function(a, b){
+      return a.localeCompare(b);
+    });
+    ['inName', 'inScheduleName'].forEach(function(id){
+      var select = document.getElementById(id);
+      sortedNames.forEach(function(name){
+        var opt = document.createElement('option');
+        opt.value = name;
+        opt.textContent = name;
+        select.appendChild(opt);
+      });
     });
   })();
 
-  document.getElementById('inName').addEventListener('input', function(){
+  document.getElementById('inName').addEventListener('change', function(){
     var match = findAssignmentByName(this.value);
     document.getElementById('inEmail').value = match ? match.email : '';
     document.getElementById('inExamCode').value = match ? match.code : '';
