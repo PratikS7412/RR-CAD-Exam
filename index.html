@@ -78,6 +78,9 @@
   .btn:disabled{opacity:.5; cursor:not-allowed;}
   .btn.secondary{background:transparent; color:var(--accent); border-color:transparent; padding-left:4px; padding-right:4px;}
   .btn.secondary:hover{background:transparent; color:var(--accent-ink); text-decoration:underline;}
+  .btn.outline{background:var(--surface); color:var(--text); border-color:var(--border);}
+  .btn.outline:hover{background:var(--surface-2);}
+  .btn.outline:disabled{background:var(--surface); color:var(--text-muted);}
   .btn.block{width:100%;}
   .row{display:flex; gap:10px;}
   .row > *{flex:1;}
@@ -178,7 +181,7 @@
     <img class="mark" src="logo.png" alt="RR Global">
     <div>
       RR CAD Automation Exam
-      <small>CAD Automation Certification</small>
+      <small>Automation Certification</small>
     </div>
   </div>
   <div class="meta" id="topbarMeta"></div>
@@ -281,7 +284,7 @@
     <div id="optsWrap"></div>
 
     <div class="nav-row">
-      <button class="btn secondary" id="btnPrev">← Previous</button>
+      <button class="btn outline" id="btnPrev">← Previous</button>
       <span class="meta" id="answeredCount"></span>
       <button class="btn" id="btnNext">Next →</button>
     </div>
