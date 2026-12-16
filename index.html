@@ -202,6 +202,11 @@
     <label for="inEmail">Email Address</label>
     <input type="email" id="inEmail" placeholder="Auto-filled from your name" autocomplete="email" readonly>
 
+    <div id="qaSetPickerWrap" hidden>
+      <label for="qaSetPicker">QA: Choose Question Set</label>
+      <select id="qaSetPicker"></select>
+    </div>
+
     <div class="error-box" id="loginError"></div>
 
     <div class="row" style="margin-top:22px;">
@@ -434,7 +439,12 @@
   function buildExamQuestions(setId, seed){
     var raw = SETS[setId] || [];
     var rnd = seededRandom(seed + '|' + setId);
-    return raw.map(function(q, idx){
+    // shuffle question order first (so CAD/Excel questions interleave), then
+    // shuffle each question's own option order — both seeded per user+set so
+    // the layout is stable across reloads/resume but differs per person.
+    var qOrder = shuffleWithSeed(raw.map(function(_,i){return i;}), rnd);
+    return qOrder.map(function(rawIdx, idx){
+      var q = raw[rawIdx];
       var order = shuffleWithSeed(q.options.map(function(_,i){return i;}), rnd);
       var options = order.map(function(origIdx){ return q.options[origIdx]; });
       var correctIndex = order.indexOf(q.answerIndex);
@@ -600,6 +610,43 @@
       setLoginError('That exam code and email do not match our records. Check with the CAD Automation team if you believe this is an error.');
       return;
     }
+
+    var isQA = assignment.team === 'QA';
+    var qaPickerWrap = document.getElementById('qaSetPickerWrap');
+    var qaPicker = document.getElementById('qaSetPicker');
+
+    if (isQA){
+      // QA: can run the exam with any question set, any time of day, any
+      // number of times — never gated by exam date, login window, device
+      // lock, or the one-attempt-per-email server check.
+      if (qaPickerWrap.hidden){
+        if (!qaPicker.options.length){
+          Object.keys(SETS).sort().forEach(function(setKey){
+            var opt = document.createElement('option');
+            opt.value = setKey; opt.textContent = setKey;
+            qaPicker.appendChild(opt);
+          });
+        }
+        qaPickerWrap.hidden = false;
+        setLoginError('QA account — choose a question set above, then click Begin Exam again.');
+        return;
+      }
+      assignment = Object.assign({}, assignment, { set: qaPicker.value });
+      setLoginError(null);
+
+      try{
+        localStorage.removeItem(storageKey(email));
+        localStorage.removeItem(sessionIdKey(email));
+      }catch(e){}
+
+      startExam({
+        name: name, examCode: examCode, email: email,
+        set: assignment.set, team: assignment.team,
+        sessionId: getOrCreateSessionId(email), resume: null
+      });
+      return;
+    }
+    qaPickerWrap.hidden = true;
 
     var localProgress = loadProgress(email);
     var isResuming = localProgress && !localProgress.done;
